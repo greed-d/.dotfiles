@@ -16,10 +16,11 @@ opacity = 0.85
 
 # Picture-in-picture stays sharp and floats in the bottom-right corner
 [[window_rule]]
-match.title="^(Picture in picture|Picture-in-picture|Picture-in-Picture)"
+match.title = "^(Picture in picture|Picture-in-picture|Picture-in-Picture)"
 match.is_focused = false
 default_position = { x = 10, y = 10, anchor = "bottom_right" }
 default_floating = true
+default_pinned = true
 blur = false
 opacity = 1
 
@@ -114,9 +115,9 @@ default_floating_size_px = { width = 800, height = 600 }
 # Terminals (blur) -----------------------------------------------------------
 
 [[window_rule]]
-match.app_id = "(kitty|ghostty|alacritty)"
+match.app_id = "(kitty|ghostty|alacritty|foot)"
 blur = true
-opacity = 0.99
+opacity = 0.9
 
 # Open maximized -------------------------------------------------------------
 

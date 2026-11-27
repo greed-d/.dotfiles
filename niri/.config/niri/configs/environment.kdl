@@ -6,7 +6,7 @@ environment {
     EDITOR "nvim"
     MOZ_ENABLE_WAYLAND "1"
     DISPLAY ":1"
-    GTK_THEME "Catppuccin-Mauve-Dark"
+    // GTK_THEME "Catppuccin-Mauve-Dark"  // stale theme (not installed); let adw-gtk3/nwg-look/noctalia set it
     XDG_MENU_PREFIX "plasma-"
     BROWSER "helium-browser"
 }

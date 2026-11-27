@@ -1,27 +1,5 @@
 {
-  "dankBatteryAlerts": {
-    "enabled": true,
-    "warningThreshold": 25
-  },
-  "bongoCat": {
-    "enabled": true,
-    "catColorMode": "primary"
-  },
   "quickCapture": {
     "enabled": true
-  },
-  "wallpaperCarousel": {
-    "enabled": true
-  },
-  "emojiLauncher": {
-    "enabled": true,
-    "recentEmojis": "🤣,🫜,🤔,😢,😓,😡"
-  },
-  "dankPomodoroTimer": {
-    "enabled": true,
-    "autoSetDND": true,
-    "workDuration": "40",
-    "autoStartBreaks": false,
-    "autoStartPomodoros": false
   }
 }

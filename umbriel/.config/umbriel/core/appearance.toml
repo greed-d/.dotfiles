@@ -5,9 +5,9 @@
 
 [appearance]
 prefer_no_csd = true
-border_width = 1       # 0-100
+border_width = 2       # 0-100
 outer_border_width = 0 # 0-100
-corner_radius = 0      # 0-100
+corner_radius = 13     # 0-100
 drag_opacity = 0.75    # window opacity while dragging, 0.0-1.0
 
 # Blur -----------------------------------------------------------------------
@@ -26,6 +26,6 @@ saturation = 1.1 # 0.0-2.0
 
 [appearance.shadow]
 enabled = true
-softness = 10 # 0-200, 0 = hard edge
-offset_x = 2  # -200 to 200
+softness = 10  # 0-200, 0 = hard edge
+offset_x = 2   # -200 to 200
 offset_y = 2

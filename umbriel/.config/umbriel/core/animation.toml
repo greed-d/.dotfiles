@@ -77,13 +77,13 @@ curve = "emphasizedDecel"
 enabled = false
 duration_ms = 250
 curve = "easeout"
-dim = 0.5          # 0.0-1.0
-blur = false       # requires appearance.blur.enabled
+dim = 0.5         # 0.0-1.0
+blur = false      # requires appearance.blur.enabled
 
 # Dim unfocused windows ------------------------------------------------------
 
-[animation.dim_unfocused]
-enabled = true
-duration_ms = 250
-curve = "easeout"
-dim = 0.09 # 0.0-1.0
+# [animation.dim_unfocused]
+# enabled = true
+# duration_ms = 250
+# curve = "easeout"
+# dim = 0.09 # 0.0-1.0

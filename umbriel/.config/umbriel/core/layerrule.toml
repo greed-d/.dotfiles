@@ -20,3 +20,10 @@ match.namespace = "^quickshell$"
 blur = true
 blur_optimized = false
 blur_ignore_alpha = 0.7
+
+
+[[layer_rule]]
+match.namespace = "^dms*"
+blur = true
+blur_optimized = false
+blur_ignore_alpha = 0.6

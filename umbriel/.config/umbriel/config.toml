@@ -22,7 +22,8 @@ files = [
   "core/animation.toml",  # animation timing and easing
   "core/windowrule.toml", # window rules
   "core/layerrule.toml",  # layer rules (shell surfaces)
-  ]
+  # "dms.toml",
+]
 
 # Rendered by Noctalia's dynamic theming; missing files are ignored.
 [include.optional]

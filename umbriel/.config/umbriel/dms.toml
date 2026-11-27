@@ -1,0 +1,40 @@
+#:schema https://raw.githubusercontent.com/noctalia-dev/umbriel/main/schema.json
+# DMS (DankMaterialShell) keybinds.
+# Mirrors niri/.config/niri/dms/binds.kdl on the niri-multi-theme branch.
+# Not included by config.toml, so this does nothing until you add it to
+# [include].files (after core/keybinds.toml so these win).
+
+[keybinds]
+
+"Alt+Space" = "spawn dms ipc wallpaperCarousel toggle"
+"Mod+Alt+L" = "spawn dms ipc call lock lock"
+"Mod+Comma" = "spawn dms ipc call settings open"
+"Mod+Space" = "spawn dms ipc call spotlight toggle"
+"Mod+slash" = "spawn dms ipc call emojiPicker toggle"
+"Mod+V" = "spawn dms ipc call clipboard toggle"
+
+"Mod+Down" = { action = "spawn dms ipc call audio decrement 5", allow_when_locked = true }
+"Mod+Shift+M" = "spawn dms ipc call mic mute"
+"Mod+Shift+S" = "spawn dms ipc call quickCapture screenshot region edit"
+"Mod+Alt+S" = "spawn dms ipc call quickCapture screenshot full edit"
+
+"Print" = "spawn dms ipc call quickCapture screenshot region edit"
+"Shift+Print" = "spawn dms ipc call quickCapture screenshot full edit"
+"Ctrl+Print" = "spawn dms ipc call quickCapture fromClipboard edit"
+"Mod+Print" = "spawn dms ipc call quickCapture screenshot window edit"
+
+# Volume, media & brightness
+"XF86AudioLowerVolume" = { action = "spawn dms ipc call audio decrement 5", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn dms ipc call audio mute", allow_when_locked = true }
+"XF86AudioNext" = "spawn dms ipc call mpris next"
+"XF86AudioPrev" = "spawn dms ipc call mpris previous"
+"XF86AudioRaiseVolume" = { action = "spawn dms ipc call audio increment 5", allow_when_locked = true }
+
+"XF86MonBrightnessDown" = "spawn dms ipc call brightness decrement 5 ''"
+"XF86MonBrightnessUp" = "spawn dms ipc call brightness increment 5 ''"
+
+# The Quick Capture annotator is a normal toplevel; keep it floating.
+[[window_rule]]
+match.app_id = "^dev\\.duxlabs\\.shell$"
+match.title = "^Quick Capture$"
+default_floating = true

@@ -141,24 +141,24 @@
 
 # Shell & utilities (Noctalia, vicinae) --------------------------------------
 
-"Mod+Space" = "spawn vicinae toggle"
-"Mod+V" = "spawn vicinae deeplink vicinae://launch/clipboard/history"
-"Mod+slash" = "spawn vicinae deeplink vicinae://launch/core/search-emojis"
-"Alt+Space" = "spawn qs -p ~/.config/astralis/shell.qml ipc call wallpaper toggle"
+# "Mod+Space" = "spawn vicinae toggle"
+# "Mod+V" = "spawn vicinae deeplink vicinae://launch/clipboard/history"
+# "Mod+slash" = "spawn vicinae deeplink vicinae://launch/core/search-emojis"
+# "Alt+Space" = "spawn qs -p ~/.config/astralis/shell.qml ipc call wallpaper toggle"
 
 "Mod+Comma" = "spawn noctalia msg settings-toggle"
 "Mod+Alt+L" = "spawn noctalia msg session lock"
-# "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
-# "Mod+V" = "spawn noctalia msg panel-toggle clipboard"
-# "Alt+Space" = "spawn noctalia msg panel-toggle wallpaper"
-# "Mod+slash" = "spawn noctalia msg panel-toggle launcher /emo "
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Alt+Space" = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+slash" = "spawn noctalia msg panel-toggle launcher /emo "
 
 # Screenshots ----------------------------------------------------------------
 
 "Print" = "spawn umbriel msg screenshot-screen write-to-disk=true"
-"Mod+Shift+S" = "spawn grim -g \"$(slurp)\" - | wl-copy"
-"Mod+Alt+S" = "spawn grim - | wl-copy && notify-send 'Screenshot' 'Screenshot taken'"
-# "Mod+Shift+S" = "spawn noctalia msg screenshot-region"
+# "Mod+Shift+S" = "spawn grim -g \"$(slurp)\" - | wl-copy"
+"Mod+Alt+S" = "spawn noctalia msg screenshot-fullscreen && notify-send 'Screenshot' 'Screenshot taken'"
+"Mod+Shift+S" = "spawn noctalia msg screenshot-region --annotate"
 
 # Media & volume -------------------------------------------------------------
 
@@ -169,8 +169,8 @@
 "Mod+Up" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%+ -l 1.5"
 "Mod+Down" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%- -l 1.5"
 
-"XF86Launch6" = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-"Mod+Shift+M" = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+"XF86Launch6" = "spawn /home/greed/.local/bin/mic-mute"
+"Mod+Shift+M" = "spawn /home/greed/.local/bin/mic-mute"
 
 "XF86AudioPlay" = "spawn playerctl play-pause"
 "XF86AudioNext" = "spawn playerctl next"
@@ -191,5 +191,5 @@
 
 # DPMS -----------------------------------------------------------------------
 
-# "Mod+Shift+O" = "dpms-off"
+"Mod+Shift+O" = "dpms-off"
 # "Mod+Ctrl+O" = "dpms-off DP-1"

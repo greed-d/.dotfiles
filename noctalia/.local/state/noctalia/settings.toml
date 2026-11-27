@@ -1,96 +1,77 @@
-config_version = 15
+config_version = 20
 
 [backdrop]
 enabled = true
 
 [bar]
-order = [ "normal" ]
+order = [ "Left", "Right" ]
 
-    [bar.normal]
-    background_opacity = 0.59999998658895493
-    capsule_thickness = 0.75999998673796654
-    center = [ "taskbar", "date", "weather" ]
-    concave_edge_corners = false
-    end = [
-        "media",
-        "line",
-        "group:g3",
-        "battery",
-        "volume",
-        "network",
-        "bluetooth",
-        "brightness",
-        "line",
-        "cat",
-        "clock",
-        "group:g2",
-        "bar"
-    ]
-    font_weight = 700
+    [bar.Left]
+    background_opacity = 0.669999985024333
+    border = "surface_container"
+    border_width = 0.5
+    center = [ "media", "bar" ]
+    compositor_blur = true
+    end = [ "tray", "group:g1", "group:g4", "group:g2", "clock", "notifications" ]
+    font_weight = 550
     margin_ends = 0
     panel_overlap = 0
-    position = "top"
-    radius = 0
-    shadow = false
-    start = [
-        "notifications",
-        "session",
-        "control-center",
-        "line",
-        "active_window",
-        "group:g4",
-        "widget_2",
-        "widget",
-        "line",
-        "btn",
-        "group:g1"
-    ]
-    thickness = 40
-    widget_spacing = 8
+    position = "bottom"
+    radius = 14
+    radius_bottom_left = 0
+    radius_bottom_right = 0
+    shadow = true
+    start = [ "cat", "taskbar", "workspaces", "active_window", "group:g3" ]
+    thickness = 38
+    widget_spacing = 6
 
-        [[bar.normal.capsule_group]]
+        [[bar.Left.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "ram", "widget_2", "cpu" ]
+        opacity = 0.0
+        padding = 0.0
+
+        [[bar.Left.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "volume", "input_volume", "brightness" ]
+        opacity = 0.0
+        padding = 0.0
+
+        [[bar.Left.capsule_group]]
         accordion = true
         accordion_direction = "end"
         border_width = 1.0
         enabled = true
-        fill = "surface_variant"
-        id = "g1"
-        members = [ "tray", "notes_2", "clipboard", "wallpaper", "caffeine", "bar_2" ]
-        opacity = 0.0
-        padding = 6.0
-
-        [[bar.normal.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border_width = 1.0
-        enabled = false
-        fill = "surface_variant"
-        id = "g2"
-        members = [ "headphonesymbol", "headphone_battery" ]
-        opacity = 0.0
-        padding = 6.0
-
-        [[bar.normal.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border_width = 1.0
-        enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g3"
-        members = [ "ram", "sysmon" ]
-        opacity = 0.89999997615814209
+        members = [ "widget", "caffeine" ]
+        opacity = 0.0
         padding = 6.0
 
-        [[bar.normal.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
+        [[bar.Left.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
         border_width = 1.0
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g4"
-        members = [ "cpu", "temp" ]
-        opacity = 1.0
-        padding = 6.0
+        members = [ "battery", "network" ]
+        opacity = 0.0
+        padding = 0.0
+
+    [bar.Right]
+    enabled = false
+    reserve_space = false
 
 [battery.device."/org/freedesktop/UPower/devices/headset_dev_80_99_E7_8E_80_47"]
 warning_threshold = 20
@@ -99,6 +80,9 @@ warning_threshold = 20
 
 [control_center.calendar]
 show_events_card = false
+
+[control_center.media]
+show_visualizer = false
 
 [desktop_widgets]
 schema_version = 2
@@ -148,10 +132,10 @@ widget_order = [
         format = "{:%d %b | %H:%M}"
 
     [desktop_widgets.widget.desktop-widget-0000000000000003]
-    box_height = 176.0
-    box_width = 944.0
+    box_height = 96.0
+    box_width = 528.0
     cx = 936.0
-    cy = 115.99996185302734
+    cy = 84.0000228881836
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -164,13 +148,13 @@ widget_order = [
         centered = false
         mirrored = false
         reversed = false
-        show_when_idle = true
+        show_when_idle = false
 
     [desktop_widgets.widget.desktop-widget-0000000000000004]
     box_height = 144.0
     box_width = 336.0
-    cx = 216.0
-    cy = 972.0
+    cx = 1752.0
+    cy = 72.0
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -181,7 +165,7 @@ widget_order = [
         background = false
 
 [dock]
-background_opacity = 0.39999999105930328
+background_opacity = 0.3999999910593033
 border_width = 1.0
 cross_axis_padding = 0
 icon_size = 36
@@ -213,13 +197,13 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     [idle.behavior.screen-off]
     action = "screen_off"
     enabled = true
-    timeout = 660.0
+    timeout = 300.0
 
 [location]
 auto_locate = true
 
 [lockscreen]
-blur_intensity = 0.44999998994171619
+blur_intensity = 0.4499999899417162
 
 [lockscreen_widgets]
 enabled = true
@@ -274,7 +258,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -301,7 +285,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 20.0
         center_password_text = true
@@ -329,7 +313,7 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
         background = true
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.87
         background_radius = 32
         center_text = true
@@ -364,7 +348,7 @@ widget_order = [
     box_height = 32.0
     box_width = 80.0
     cx = 1589.221923828125
-    cy = 978.19244384765625
+    cy = 978.1924438476562
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -421,8 +405,8 @@ widget_order = [
         shadow = false
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000009]
-    box_height = 374.94424438476562
-    box_width = 475.67703247070312
+    box_height = 374.9442443847656
+    box_width = 475.6770324707031
     cx = 950.58740234375
     cy = 474.017333984375
     output = "eDP-1"
@@ -432,7 +416,7 @@ widget_order = [
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000009.settings]
-        background_color = "outline"
+        background_color = "outline_variant"
         background_opacity = 1.0
         background_radius = 32
         shadow = false
@@ -456,7 +440,7 @@ widget_order = [
         title = " "
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000000b]
-    box_height = 928.84735107421875
+    box_height = 928.8473510742188
     box_width = 2487.954833984375
     cx = 730.8377685546875
     cy = 0.0
@@ -468,12 +452,12 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-000000000000000b.settings]
         background_color = "secondary"
-        background_opacity = 0.39000000000000001
+        background_opacity = 0.39
         shadow = false
         title = " "
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000000c]
-    box_height = 657.20867919921875
+    box_height = 657.2086791992188
     box_width = 2403.496826171875
     cx = 1135.51171875
     cy = 1080.0
@@ -486,7 +470,7 @@ widget_order = [
         [lockscreen_widgets.widget.lockscreen-widget-000000000000000c.settings]
         background = false
         background_color = "on_secondary"
-        background_opacity = 0.29999999999999999
+        background_opacity = 0.3
         shadow = false
         show_events = false
         show_week_numbers = false
@@ -520,7 +504,7 @@ widget_order = [
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.52359879016876221
+    rotation = 0.5235987901687622
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-000000000000000e.settings]
@@ -558,7 +542,7 @@ widget_order = [
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.52359879016876221
+    rotation = 0.5235987901687622
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000011.settings]
@@ -577,7 +561,7 @@ widget_order = [
     box_height = 64.0
     box_width = 64.0
     cx = 1628.413818359375
-    cy = 156.71797180175781
+    cy = 156.7179718017578
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -585,7 +569,7 @@ widget_order = [
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000012.settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 1.0
         background_radius = 20
         title = " "
@@ -598,7 +582,7 @@ widget_order = [
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.52359879016876221
+    rotation = 0.5235987901687622
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000013.settings]
@@ -620,7 +604,7 @@ widget_order = [
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000014.settings]
-        background_color = "outline"
+        background_color = "outline_variant"
         background_opacity = 1.0
         background_padding = 0
         background_radius = 20
@@ -634,7 +618,7 @@ widget_order = [
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.52359879016876221
+    rotation = 0.5235987901687622
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000015.settings]
@@ -667,7 +651,7 @@ widget_order = [
         background = false
         bands = 32
         centered = false
-        color_1 = "outline"
+        color_1 = "outline_variant"
         color_2 = "on_primary"
         mirrored = true
         reversed = true
@@ -805,7 +789,7 @@ widget_order = [
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = -0.52359879016876221
+    rotation = -0.5235987901687622
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-000000000000001e.settings]
@@ -862,7 +846,7 @@ widget_order = [
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = 0.52359879016876221
+    rotation = 0.5235987901687622
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000021.settings]
@@ -872,8 +856,15 @@ widget_order = [
         background_radius = 32
         title = " "
 
-[osd.kinds]
-media = false
+[notification]
+offset_x = 5
+offset_y = 5
+position = "bottom_right"
+width = 380
+
+[osd]
+orientation = "vertical"
+position_vertical = "center_right"
 
 [plugin_settings."alexander/screen-toolkit"]
 panel_open_near_click = true
@@ -888,17 +879,8 @@ panel_placement = "attached"
 work-duration = 40
 
 [plugins]
-enabled = [
-    "noctalia/notes",
-    "noctalia/timer",
-    "alexander/screen-toolkit",
-    "thepunkoff/pomodoro",
-    "noctalia/bongocat",
-    "noctalia/screen_recorder",
-    "noctalia/umbriel-companion",
-    "prponkshe/mango-displays",
-    "ezequiel/mango_layouts"
-]
+auto_update = "all"
+enabled = [ "noctalia/timer", "alexander/screen-toolkit", "thepunkoff/pomodoro", "omerfuyar/process-manager" ]
 
     [[plugins.source]]
     kind = "git"
@@ -916,14 +898,17 @@ avatar_path = "/home/mischa/nixos-dotfiles/assets/images/NixOS.png"
 clipboard_history_max_entries = 10000
 font_family = "Google Sans"
 polkit_agent = true
+settings_window_translucent = true
 
     [shell.launcher]
     categories = false
+    layout = "simple"
 
     [shell.panel]
+    border_color = "on_primary"
+    border_width = 0.0
     clipboard_position = "auto"
-    launcher_placement = "attached"
-    launcher_position = "auto"
+    control_center_placement = "floating"
     open_near_click_clipboard = true
     open_near_click_control_center = true
     open_near_click_session = true
@@ -939,34 +924,49 @@ polkit_agent = true
     pipe_to_command = true
 
     [shell.shadow]
+    alpha = 0.46999998949468136
     direction = "center"
 
 [theme]
 builtin = "Catppuccin"
-community_palette = "Kanagawa Dragon"
+community_palette = "Catppuccin Mocha Lavender"
 custom_palette = "lofi-cat-ts"
 mode = "dark"
 source = "builtin"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "niri", "sway", "umbriel" ]
-    community_ids = [ "vscode", "discord", "opencode", "papirus-icons" ]
+    builtin_ids = [
+        "btop",
+        "foot",
+        "gtk3",
+        "gtk4",
+        "ghostty",
+        "hyprland",
+        "kcolorscheme",
+        "kitty",
+        "luciole",
+        "niri",
+        "qt",
+        "sway",
+        "umbriel"
+    ]
+    community_ids = [ "vscode", "discord", "opencode" ]
 
 [wallpaper]
-directory = "/home/greed/Pictures/Wallpaper/walls-catppuccin-mocha"
+directory = "/home/greed/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/greed/Pictures/Wallpaper/walls-catppuccin-mocha/fantasy-city.jpg"
+    path = "/home/greed/Pictures/Wallpapers/space.jpg"
 
     [wallpaper.last]
-    path = "/home/greed/Pictures/Wallpaper/walls-catppuccin-mocha/fantasy-city.jpg"
+    path = "/home/greed/Pictures/Wallpapers/space.jpg"
 
     [wallpaper.monitors.DP-1]
     path = "/home/mischa/nixos-dotfiles/assets/Wallpapers/wallhaven-po71ke.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/greed/Pictures/Wallpaper/walls-catppuccin-mocha/fantasy-city.jpg"
+    path = "/home/greed/Pictures/Wallpapers/space.jpg"
 
     [[wallpaper.favorite]]
     builtin_palette = "Ayu"
@@ -1001,133 +1001,91 @@ directory = "/home/greed/Pictures/Wallpaper/walls-catppuccin-mocha"
     [[wallpaper.favorite]]
     builtin_palette = "Catppuccin"
     palette_source = "builtin"
-    path = "/home/greed/Pictures/Wallpaper/walls-catppuccin-mocha/waterfall.png"
+    path = "/home/greed/Pictures/Wallpapers/waterfall.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Catppuccin"
+    palette_source = "builtin"
+    path = "/home/greed/Pictures/Wallpapers/voyager-6.jpg"
     theme_mode = "dark"
 
 [widget.active_window]
+icon_size = 19
+max_length = 138
+min_length = 0
 title_scroll = "on_hover"
 
 [widget.bar]
 enabled = false
-type = "noctalia/umbriel-companion:bar"
-
-[widget.bar_2]
-type = "prponkshe/mango-displays:bar"
+type = "rsmendes/quick-alarm:bar"
 
 [widget.battery]
 display_mode = "graphic"
 hide_when_plugged = true
 
-[widget.bluetooth]
-enabled = false
-
-[widget.brightness]
-enabled = false
-show_label = false
-
-[widget.btn]
-type = "ezequiel/mango_layouts:btn"
-
 [widget.cat]
-enabled = false
-input_devices = [ "/dev/input/event6", "/dev/input/by-id/usb-USB_usb_keyboard-event-kbd" ]
+audio_spectrum = true
+input_devices = [ "/dev/input/by-id/usb-USB_usb_keyboard-event-if01", "/dev/input/by-id/usb-USB_usb_keyboard-event-kbd" ]
 scale = 1.6500000000000001
 type = "noctalia/bongocat:cat"
 
-[widget.clipboard]
-enabled = false
-
 [widget.clock]
 capsule = true
-format = "{:%H:%M:%S}"
-
-[widget.control-center]
-custom_image_colorize = true
-enabled = false
-glyph = "snowflake"
 
 [widget.cpu]
+stat = "cpu_usage"
+type = "sysmon"
 visualization = "none"
 
-[widget.date]
-anchor = true
-enabled = false
-format = "{:%a  •  %d.%m}"
-scale = 1.0
-
-[widget.headphone_battery]
-device = "/org/freedesktop/UPower/devices/headset_dev_80_99_E7_8E_80_47"
-display_mode = "none"
-type = "battery"
-
-[widget.headphonesymbol]
-glyph = "bluetooth-device-headphones"
-interactive = false
-type = "custom_button"
-
-[widget.line]
-glyph = "minus-vertical"
-interactive = false
-type = "custom_button"
+[widget.media]
+art_size = 15
+capsule = true
+capsule_border = "surface"
+capsule_fill = "surface"
+capsule_padding = 11
+hide_artist = true
+hide_when_no_media = true
+max_length = 230
+min_length = 110
+show_progress = true
+title_scroll = "on_hover"
 
 [widget.network]
 show_label = false
 
-[widget.notes]
-type = "noctalia/notes:notes"
-
-[widget.notes_2]
-enabled = false
-type = "noctalia/notes:notes"
-
-[widget.privacy]
-active_color = "tertiary"
-hide_inactive = true
-inactive_color = "on_surface"
-
 [widget.ram]
-label_show_units = false
-visualization = "none"
-
-[widget.session]
-enabled = false
-glyph = "snowflake"
-
-[widget.sysmon]
-stat = "swap_pct"
+stat = "ram_pct"
+type = "sysmon"
 visualization = "none"
 
 [widget.taskbar]
-anchor = true
-capsule_radius = 15
-focused_color = "tertiary"
-font_scale = 1.25
+capsule_radius = 17
+font_scale = 1.46
 group_by_workspace = true
 hide_empty_workspaces = true
-inactive_opacity = 0.80000000000000004
-scale = 1.3500000000000001
+icon_scale = 1.2500000000000002
+inactive_opacity = 0.5
+item_spacing = 2
 show_active_indicator = false
-show_window_title = false
-
-[widget.temp]
-visualization = "none"
 
 [widget.tray]
 drawer = true
 
-[widget.weather]
-enabled = false
-show_condition = false
-
 [widget.widget]
-type = "thepunkoff/pomodoro:widget"
-widget-glyph-main = "hourglass-filled"
-widget-glyph-work = "hourglass-low"
-
-[widget.widget_2]
 type = "alexander/screen-toolkit:widget"
 
+[widget.widget_2]
+type = "omerfuyar/process-manager:widget"
+
 [widget.workspaces]
-active_pill_size = 1.1499999999999999
-capsule_radius = 3
-inactive_pill_size = 1.1499999999999999
+active_pill_size = 2.4
+empty_color = "outline_variant"
+enabled = false
+focused_color = "primary"
+hide_when_empty = true
+inactive_pill_size = 1.0
+occupied_color = "secondary"
+pill_scale = 0.6
+show_labels = false
+style = "regular"
