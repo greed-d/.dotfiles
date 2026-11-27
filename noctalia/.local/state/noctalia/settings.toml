@@ -957,16 +957,16 @@ wallpaper_scheme = "m3-tonal-spot"
 directory = "/home/greed/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/greed/Pictures/Wallpapers/space.jpg"
+    path = "/home/greed/Pictures/Wallpapers/voyager-6.jpg"
 
     [wallpaper.last]
-    path = "/home/greed/Pictures/Wallpapers/space.jpg"
+    path = "/home/greed/Pictures/Wallpapers/voyager-6.jpg"
 
     [wallpaper.monitors.DP-1]
     path = "/home/mischa/nixos-dotfiles/assets/Wallpapers/wallhaven-po71ke.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/greed/Pictures/Wallpapers/space.jpg"
+    path = "/home/greed/Pictures/Wallpapers/voyager-6.jpg"
 
     [[wallpaper.favorite]]
     builtin_palette = "Ayu"
