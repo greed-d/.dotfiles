@@ -45,7 +45,7 @@ font-style = SemiLight
 font-style-bold = SemiBold
 # font-family = JetBrainsMono Nerd Font
 # font-family = InputMono Nerd Font
-font-size = 11.5
+font-size = 10.5
 font-feature = -calt
 cursor-text = #000000
 
@@ -54,4 +54,4 @@ adjust-cell-height = 4
 
 shell-integration = fish
 # theme = "current-theme"
-theme = "catppuccin-mocha"
+theme = noctalia
